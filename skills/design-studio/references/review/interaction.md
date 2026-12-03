@@ -6,7 +6,7 @@ Review controls, state completeness, feedback and motion as user-visible behavio
 
 ## Triggers
 
-Load when Review includes controls, forms, stateful navigation, dialogs/popovers, async/data states, keyboard paths, carousels, animation/transition work, or evidence shows unclear affordance/feedback.
+Load for authored motion in a build, or when Review includes controls, forms, stateful navigation, dialogs/popovers, async/data states, keyboard paths, carousels, animation/transition work, or unclear affordance or feedback.
 
 ## Required context
 
@@ -14,7 +14,7 @@ Use real browser interaction, accessibility tree, current mechanical findings, s
 
 ## Outputs and handoff
 
-Report findings only. Inventory meaningful controls and reachable loading/empty/error/partial/degraded states; test affordance, hover/pointer feedback where relevant, active acknowledgement, keyboard/focus, disabled reasons, async duplicate-submit prevention, success/failure feedback, overlay Escape/focus return and mobile touch behaviour. For routed motion work, record the purpose/frequency decision and any deliberately rejected motion opportunity in run evidence so a later pass does not re-propose it without new evidence.
+In Review, report findings only. Inventory meaningful controls and reachable loading/empty/error/partial/degraded states; test affordance, hover/pointer feedback where relevant, active acknowledgement, keyboard/focus, disabled reasons, async duplicate-submit prevention, success/failure feedback, overlay Escape/focus return and mobile touch behaviour. For routed motion work, record the purpose/frequency decision and any deliberately rejected motion opportunity in run evidence so a later pass does not re-propose it without new evidence.
 
 ## Authority boundary
 
@@ -22,13 +22,25 @@ This leaf owns experiential interaction/state/motion judgement. Exact source sem
 
 ## Failure behavior
 
-If an interaction/state cannot be reached, report it as unverified rather than passing it. Motion without a defensible purpose is removed or left instant. High-frequency or keyboard-driven actions default to instant or near-imperceptible feedback unless product evidence justifies more. Reduced-motion support is mandatory for meaningful movement.
+If an interaction or state is unreachable, report it as unverified. Leave purposeless motion instant. High-frequency or keyboard-driven actions default to instant or near-imperceptible feedback. For reduced motion, remove or soften spatial movement while preserving clear state and feedback. Instant changes or gentler colour or opacity changes can carry the meaning.
 
 ## Evaluation hooks
 
 Motion purpose must be one of feedback, spatial continuity, state indication, preventing a jarring change, explanation, or rare delight. Treat frequency as a pressure toward less motion: repeated/high-frequency actions should be fastest/subtlest; occasional overlays may use standard motion; rare explanatory moments may carry more.
 
-Use project tokens first. As review heuristics, button feedback commonly lands around 100–160ms, small popovers 125–200ms, dropdown/select transitions 150–250ms, and larger modal/drawer motion may extend roughly 200–500ms when distance/context warrants it. UI motion materially above ~300ms needs a reason. Rapidly retriggered motion should retarget from the current state rather than visibly restart; gestures should remain interruptible; anchored transitions should feel spatially connected to their trigger; exits should preserve understandable continuity.
+When the direction earns expressive motion, author one focal moment. Keep supporting states quiet and content visible by default. Avoid repeating the same entrance across sections.
+
+Use project tokens first. Treat these ranges as review heuristics:
+
+| Use | Typical duration |
+| --- | --- |
+| Button feedback | 100–160 ms |
+| Small popover | 125–200 ms |
+| Dropdown or select | 150–250 ms |
+| Larger modal or drawer | 200–500 ms |
+| Rare authored focal entrance | 500–800 ms |
+
+Motion above about 300 ms needs a reason. Retarget rapid repeats from the current state. Keep gestures interruptible, connect anchored transitions to their trigger, and preserve continuity on exit.
 
 Blocker: broken primary control, inaccessible keyboard path, focus trap, silent destructive failure or motion that prevents task completion. Quality: unclear affordance, missing feedback/state/recovery, non-interruptible dynamic UI, or unjustified distracting motion. Polish: local timing/transition refinement.
 
@@ -37,3 +49,5 @@ Blocker: broken primary control, inaccessible keyboard path, focus trap, silent 
 Adopted local method slices: `emilkowalski/skills` at revision `d23d7f88a2e21c9e4b1418c7abe420f5c1052ba7`, MIT. This is provenance only; the upstream project is not required at runtime.
 
 Design Studio adapts (1) the purpose/frequency gate from `skills/improve-animations/SKILL.md`, (2) bounded timing/interruptibility heuristics from `skills/animate/SKILL.md`, and (3) concise evidence for rejected animation opportunities. Values are contextual review ranges, not framework-specific prescriptions. No upstream animation toolchain is vendored.
+
+From `pbakaus/impeccable` at revision `1eda166070263196764cdbe838a2ad66c1522179`, Apache-2.0: `craft-floor.md` and `animate.md` for one focal moment, rare entrance timing and gentler reduced motion. Existing interaction guidance continues to govern routine transitions.

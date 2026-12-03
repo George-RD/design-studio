@@ -16,7 +16,7 @@
     {
       "id": "studio-direction",
       "signals": {"task": ["studio-direction", "studio-pivot"], "surface": ["persuade", "operate", "read", "experience"], "interaction": [], "evidence": []},
-      "leaves": ["references/rationale.md"],
+      "leaves": ["references/rationale.md", "references/review/slop.md"],
       "agents": ["agents/design-agent.md"],
       "handoff": "Visual Director produces source-free, materially divergent directions; Orchestrator selects without exposing source or assignment."
     },
@@ -98,11 +98,15 @@
   ],
   "adoptedExternalMethods": [
     {"conceptId": "source-blind-direction-and-evaluation", "sourceId": "emilkowalski/skills", "methodName": "genuinely divergent prototypes compared in realistic context", "leaf": "references/rationale.md"},
+    {"conceptId": "source-blind-direction-and-evaluation", "sourceId": "pbakaus/impeccable", "methodName": "audience-derived visual directions and first-viewport proof", "leaf": "references/rationale.md"},
+    {"conceptId": "implementation-fidelity", "sourceId": "pbakaus/impeccable", "methodName": "component, asset and browser surface fidelity", "leaf": "references/generation.md"},
     {"conceptId": "mechanical-source-and-browser-evidence", "sourceId": "pbakaus/impeccable", "methodName": "deterministic source/browser audit checks with explicit finding severity", "leaf": "references/quality-gates.md"},
     {"conceptId": "review-orchestration", "sourceId": "emilkowalski/skills", "methodName": "read-only expert audit followed by an executable improvement plan", "leaf": "references/review/polish.md"},
     {"conceptId": "motion-craft-and-perceptibility", "sourceId": "emilkowalski/skills", "methodName": "purpose and frequency gate for motion", "leaf": "references/review/interaction.md"},
     {"conceptId": "motion-craft-and-perceptibility", "sourceId": "emilkowalski/skills", "methodName": "precise motion values and interruptibility rules", "leaf": "references/review/interaction.md"},
     {"conceptId": "motion-craft-and-perceptibility", "sourceId": "emilkowalski/skills", "methodName": "record rejected animation opportunities", "leaf": "references/review/interaction.md"},
-    {"conceptId": "generated-specificity-and-subtraction", "sourceId": "pbakaus/impeccable", "methodName": "design anti-pattern taxonomy", "leaf": "references/review/slop.md"}
+    {"conceptId": "motion-craft-and-perceptibility", "sourceId": "pbakaus/impeccable", "methodName": "authored focal motion and gentler reduced motion", "leaf": "references/review/interaction.md"},
+    {"conceptId": "generated-specificity-and-subtraction", "sourceId": "pbakaus/impeccable", "methodName": "convergence calibration, training-default type and decorative refusals", "leaf": "references/review/slop.md"},
+    {"conceptId": "visual-evaluation-contract", "sourceId": "pbakaus/impeccable", "methodName": "still capture validity before evaluation", "agent": "agents/evaluator.md"}
   ]
 }

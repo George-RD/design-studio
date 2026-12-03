@@ -301,7 +301,7 @@ workflow:
 
     - id: evaluate
       agent: Evaluator
-      inputs: [live URL, product purpose, audience, surface success criteria, current mechanical summary]
+      inputs: [live URL, product purpose, audience, surface mode, surface success criteria, explicit brief constraints, current mechanical summary]
       explicitlyExcluded: [source, designDescription, designFlags, selectedDirection, assignment, prior observations, prior scores, implementation effort]
       procedure: agents/evaluator.md
       actions:
@@ -355,14 +355,16 @@ workflow:
       freshContext: true
       inputs: [original prompt, confirmed purpose and constraints, surface brief, finish selected direction, live selected build, fresh screenshots, current mechanical summary]
       explicitlyExcluded: [source, full designDescription, prior scores, prior critiques, implementation history]
+      procedure: agents/evaluator.md
       actions:
-        - Return pass or hold with only material defects in comprehension, usability, responsive integrity, accessibility, coherence or direction fidelity.
+        - Apply the browser capture contract before returning pass or hold on material defects; return unevaluated if required evidence stays invalid.
       outputs: [finish/verdict.json, finish/critique.md]
       next: finish_correct_or_finalise
 
     - id: finish_correct_or_finalise
       agent: Orchestrator
       branches:
+        - { when: verdict is unevaluated, next: halt }
         - { when: verdict is pass or material findings empty, next: finalise }
         - { when: verdict is hold and correction rounds remain, next: finish_fix }
         - { when: default, next: finalise_with_open_items }
@@ -373,7 +375,7 @@ workflow:
         - Copy selected-site to corrected-site before editing and rewrite corrected-serve.json to the corrected tree.
         - Apply one grouped correction batch without changing direction.
         - Validate the corrected server, rerun a full current mechanical snapshot and recapture both viewports.
-        - Ask a fresh Evaluator to classify each original finding, rescore all criteria and state material regression; null all comparison fields when either viewport is missing.
+        - Ask a fresh Evaluator to classify each original finding, rescore all criteria and state material regression; null all comparison fields when required rendered evidence is incomplete or invalid.
       outputs: [finishCorrectedSite, finishCorrectedServeConfig, finish/corrected-mechanical-findings.json, finish/correction-verdict.json]
       next: finish_correction_decide
 

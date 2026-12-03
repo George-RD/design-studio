@@ -53,6 +53,15 @@
           "implementationStatus": "adopted",
           "modificationProvenance": "Adapt only material divergence and realistic-context comparison; preserve Design Studio source isolation, evidence and selection authority.",
           "evidenceBasis": ["issue #51 routing contract", "test/test_method_kernel_routing.py", "exact pinned upstream review"]
+        },
+        {
+          "sourceId": "pbakaus/impeccable",
+          "methodName": "audience-derived visual directions and first-viewport proof",
+          "upstreamPathAtRevision": ".agent/skills/impeccable/reference/new-work.md",
+          "disposition": "adapt-local",
+          "implementationStatus": "adopted",
+          "modificationProvenance": "Use new-work-world.md for seven cultural source worlds, new-work.md for colour, scene and opening proof, and mode-operate.md for mode limits. Keep three equally specified selectable directions and the local assignment.",
+          "evidenceBasis": ["Dina candidate redesign owner rejection, 2026-12-03", "test/test_method_kernel_routing.py"]
         }
       ]
     },
@@ -91,7 +100,17 @@
       "supportingReferences": [],
       "routing": {"mode": "routed", "triggers": ["Implementing an accepted direction", "Changing rendered UI while preserving accepted design intent"]},
       "upstreamRuntimeRequired": false,
-      "externalOverlaps": []
+      "externalOverlaps": [
+        {
+          "sourceId": "pbakaus/impeccable",
+          "methodName": "component, asset and browser surface fidelity",
+          "upstreamPathAtRevision": ".agent/skills/impeccable/reference/new-work.md",
+          "disposition": "adapt-local",
+          "implementationStatus": "adopted",
+          "modificationProvenance": "Use component and asset obligations from new-work.md and browser surface checks from craft-floor.md. Keep the local build path and fidelity flags.",
+          "evidenceBasis": ["Dina candidate redesign owner rejection, 2026-12-03", "test/test_method_kernel_routing.py"]
+        }
+      ]
     },
     {
       "conceptId": "mechanical-source-and-browser-evidence",
@@ -249,6 +268,15 @@
           "implementationStatus": "not-adopted",
           "modificationProvenance": "Observe only; the local interaction leaf plus bounded Emil adaptations remain canonical.",
           "evidenceBasis": ["ADR 0002 smallest-coherent-method rule", "issue #47 disposition"]
+        },
+        {
+          "sourceId": "pbakaus/impeccable",
+          "methodName": "authored focal motion and gentler reduced motion",
+          "upstreamPathAtRevision": ".agent/skills/impeccable/reference/animate.md",
+          "disposition": "adapt-local",
+          "implementationStatus": "adopted",
+          "modificationProvenance": "Collect expressive movement in one focal moment as in craft-floor.md. Add rare entrance timing and keep meaningful feedback in reduced motion. Preserve the local interaction and timing heuristics.",
+          "evidenceBasis": ["Dina candidate redesign method intake, 2026-12-03", "test/test_method_kernel_routing.py"]
         }
       ]
     },
@@ -256,18 +284,18 @@
       "conceptId": "generated-specificity-and-subtraction",
       "domain": "design-engineering",
       "authority": {"owner": "design-studio", "kind": "canonical-local", "canonicalPath": "skills/design-studio/references/review/slop.md"},
-      "supportingReferences": ["skills/design-studio/references/review/polish.md"],
-      "routing": {"mode": "routed", "triggers": ["Reviewing generated UI for generic, repetitive, redundant or over-produced patterns", "Rendered evidence feels synthetic despite meeting mechanical checks"]},
+      "supportingReferences": ["skills/design-studio/references/review/polish.md", "skills/design-studio/agents/design-agent.md", "skills/design-studio/agents/evaluator.md"],
+      "routing": {"mode": "routed", "triggers": ["Calibrating interactive directions and blind rendered originality", "Reviewing generic, repetitive or decorative patterns"]},
       "upstreamRuntimeRequired": false,
       "externalOverlaps": [
         {
           "sourceId": "pbakaus/impeccable",
-          "methodName": "design anti-pattern taxonomy",
-          "upstreamPathAtRevision": ".agent/skills/impeccable/SKILL.md",
+          "methodName": "convergence calibration, training-default type and decorative refusals",
+          "upstreamPathAtRevision": ".agent/skills/impeccable/reference/craft-floor.md",
           "disposition": "adapt-local",
           "implementationStatus": "adopted",
-          "modificationProvenance": "Adapt only recurring evidence-backed anti-pattern categories in Design Studio terminology; do not import the upstream command framework or full prompt text.",
-          "evidenceBasis": ["Horaxon dogfood defect classes", "issue #51 specificity leaf", "test/test_method_kernel_routing.py"]
+          "modificationProvenance": "Adapt refusals from craft-floor.md and cluster and type calibration from new-work.md. Keep useful conventions and explicit visual commitments. Apply the local Originality cap to unearned clusters.",
+          "evidenceBasis": ["Horaxon dogfood defect classes", "Dina candidate redesign owner rejection, 2026-12-03", "test/test_method_kernel_routing.py"]
         }
       ]
     },
@@ -315,7 +343,17 @@
       "supportingReferences": [],
       "routing": {"mode": "always", "triggers": ["Every rendered direction or implementation decision", "Final acceptance and evidence review"]},
       "upstreamRuntimeRequired": false,
-      "externalOverlaps": []
+      "externalOverlaps": [
+        {
+          "sourceId": "pbakaus/impeccable",
+          "methodName": "still capture validity before evaluation",
+          "upstreamPathAtRevision": ".agent/skills/impeccable/reference/new-work.md",
+          "disposition": "adapt-local",
+          "implementationStatus": "adopted",
+          "modificationProvenance": "Require settled stills, full-page capture from the top and inspection of each capture. Recapture invalid evidence within the local browser contract instead of scoring it.",
+          "evidenceBasis": ["Dina candidate redesign method intake, 2026-12-03", "test/test_method_kernel_routing.py"]
+        }
+      ]
     }
   ]
 }

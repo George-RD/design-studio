@@ -40,6 +40,6 @@ Every invocation is a complete current snapshot. Stable finding identity derives
 
 ## Source provenance
 
-Adopted local method slice: `pbakaus/impeccable` at revision `63b04e2530f5c7b41ea83c133daab24f34912456`, Apache-2.0. This is provenance only; the upstream project is not required at runtime.
+Adopted local method slice: `pbakaus/impeccable` at revision `1eda166070263196764cdbe838a2ad66c1522179`, Apache-2.0, `reference/audit.md`. This is provenance only; the upstream project is not required at runtime.
 
 Design Studio adapts the repeatable technical-check and explicit finding/severity model only. Page-artifact rules are local Design Studio extensions for #64. The local helper, evidence schema, signatures, waiver semantics and rule set are Design Studio implementations; no upstream CLI, prompt library or renderer source is vendored.

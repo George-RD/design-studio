@@ -14,7 +14,7 @@ No upstream repository is required at runtime. Pinned external repositories are 
 
 | Source | Exact reviewed revision | Licence | Runtime role |
 | --- | --- | --- | --- |
-| https://github.com/pbakaus/impeccable | `63b04e2530f5c7b41ea83c133daab24f34912456` | Apache-2.0 | Research/provenance only; selected methods are re-expressed in local leaves |
+| https://github.com/pbakaus/impeccable | `1eda166070263196764cdbe838a2ad66c1522179` | Apache-2.0 | Research/provenance only; selected methods are re-expressed in local authorities |
 | https://github.com/emilkowalski/skills | `d23d7f88a2e21c9e4b1418c7abe420f5c1052ba7` | MIT | Research/provenance only; selected methods are re-expressed in local leaves |
 
 `docs/method-sources.json` owns source metadata. Repository-level `currentDisposition: observe` means neither upstream project is promoted wholesale. Concept-level entries decide the smallest useful method slice.
@@ -35,7 +35,7 @@ For `adapt-local`/`vendor-slice`, `implementationStatus: candidate` means select
 | hierarchy/rhythm/responsive | `references/review/hierarchy.md` | Review lens |
 | interaction/state | `references/review/interaction.md` | interaction signals |
 | motion craft | `references/review/interaction.md` | motion signals |
-| generated specificity/subtraction | `references/review/slop.md` | Review core |
+| generated specificity/subtraction | `references/review/slop.md` | Review and Studio direction/evaluation |
 | design-system codification | `assets/design-system-skill/SKILL.md.template` | accepted system |
 | offer/copy authority | **Growth Arsenal**; local boundary `references/copy.md` | composition |
 | overhaul scope | `references/overhaul.md` | redesign/reopen |
@@ -45,7 +45,7 @@ For `adapt-local`/`vendor-slice`, `implementationStatus: candidate` means select
 
 ## Adopted local method slices
 
-Issue #51 adopts only the seven #47 `adapt-local` candidates:
+The following methods complement Design Studio's own lifecycle and role boundaries:
 
 - Emil: materially divergent alternatives compared in realistic context → `references/rationale.md`.
 - Impeccable: repeatable technical audit/finding semantics → `references/quality-gates.md`; the supported implementation is Design Studio's local mechanical runtime.
@@ -53,9 +53,13 @@ Issue #51 adopts only the seven #47 `adapt-local` candidates:
 - Emil: motion purpose/frequency gate → `references/review/interaction.md`.
 - Emil: bounded motion timing/interruptibility heuristics → `references/review/interaction.md`.
 - Emil: concise evidence for rejected motion opportunities → `references/review/interaction.md`.
-- Impeccable: useful recurring anti-pattern categories → `references/review/slop.md`.
+- Impeccable: audience-derived directions, colour strategy and an opening that proves the thesis → `references/rationale.md`.
+- Impeccable: convergence, type defaults and decorative refusals → `references/review/slop.md`.
+- Impeccable: component, asset and browser surface fidelity → `references/generation.md`.
+- Impeccable: one authored focal movement and gentler reduced motion → `references/review/interaction.md`.
+- Impeccable: still capture validity → `agents/evaluator.md`.
 
-Each adopted leaf contains the exact source ID, revision, licence and local modification boundary. No upstream command framework, prompt library, picker/prototype harness, CLI, or animation toolchain is imported.
+Each adopted authority records the exact source, revision, licence and local changes. The upstream commands, comp gates, picker and animation tools stay outside the skill.
 
 ## Observe and reject
 

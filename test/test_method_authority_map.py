@@ -68,7 +68,8 @@ class MethodAuthorityMapTests(unittest.TestCase):
 
                 expected_sources = {item["source"] for item in before["externalOverlaps"]}
                 mapped_sources = {item["sourceId"] for item in concept["externalOverlaps"]}
-                self.assertEqual(expected_sources, mapped_sources)
+                # The migration inventory is a baseline; later method intakes can add overlaps.
+                self.assertLessEqual(expected_sources, mapped_sources)
 
                 for supporting in concept.get("supportingReferences", []):
                     self.assertTrue((ROOT / supporting).is_file(), supporting)

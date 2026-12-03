@@ -149,6 +149,52 @@ class MethodKernelRoutingTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(expected, matching_route_ids(router, current))
 
+    def test_interactive_direction_routes_the_convergence_lens(self) -> None:
+        router = self.load(ROUTER_PATH)
+        for task in ("studio-direction", "studio-pivot"):
+            active = matching_route_ids(router, {"task": {task}, "surface": {"persuade"}})
+            leaves = {
+                leaf for route in router["routes"] if route["id"] in active
+                for leaf in route["leaves"]
+            }
+            self.assertIn("references/review/slop.md", leaves)
+
+    def test_generated_specificity_includes_dogfood_calibration_and_refusals(self) -> None:
+        text = (SKILL_ROOT / "references/review/slop.md").read_text(encoding="utf-8")
+        calibration = text.partition("### Convergence calibration")[2].partition("###")[0]
+        for cluster in (
+            ("warm cream", "high-contrast display serif", "terracotta", "signal-red"),
+            ("near-black", "neon accent", "glowing edges"),
+            ("hairlines", "italic display serif", "tracked mono"),
+            ("saturated ink", "black boxes", "hard offset shadows", "condensed display"),
+        ):
+            with self.subTest(cluster=cluster):
+                self.assertTrue(any(
+                    all(term in line.lower() for term in cluster)
+                    for line in calibration.splitlines()
+                ))
+        self.assertIn("category alone", calibration)
+        self.assertIn("category plus its anti-goals", calibration)
+
+        refusals = text.partition("### Interactive defaults to refuse")[2].partition("## Source provenance")[0]
+        for term in (
+            "Ban decorative eyebrows", "section numbers", "same-size icon",
+            "hero-metric template", "side-stripe", "gradient text", "decorative glass",
+            "neobrutalist world", "monospace as costume", "Unicode glyphs",
+            "light or dark chosen by category", "Fraunces", "Inter as display",
+            "Keep a pinned face",
+        ):
+            with self.subTest(refusal=term):
+                self.assertIn(term, refusals)
+
+    def test_blind_evaluator_caps_convergence_and_recaptures_invalid_stills(self) -> None:
+        evaluator = (SKILL_ROOT / "agents/evaluator.md").read_text(encoding="utf-8")
+        self.assertIn("without explicit brief authority, cap Originality at 4", evaluator)
+        browser = evaluator.partition("## Browser contract")[2].partition("##")[0]
+        for check in ("entrance motion settle", "document top", "Open every capture", "Recapture", "unevaluated"):
+            with self.subTest(check=check):
+                self.assertIn(check, browser)
+
     def test_every_declared_leaf_uses_the_standard_contract(self) -> None:
         router = self.load(ROUTER_PATH)
         paths = [leaf["path"] for leaf in router["leaves"]]
@@ -200,6 +246,7 @@ class MethodKernelRoutingTests(unittest.TestCase):
         registry = self.load(SOURCES_PATH)
         sources = {source["id"]: source for source in registry["sources"]}
 
+        concepts = {concept["conceptId"]: concept for concept in authority_map["concepts"]}
         expected: set[tuple[str, str, str]] = set()
         forbidden: set[tuple[str, str, str]] = set()
         for concept in authority_map["concepts"]:
@@ -221,9 +268,18 @@ class MethodKernelRoutingTests(unittest.TestCase):
         leaf_paths = {leaf["path"] for leaf in router["leaves"]}
         for item in router["adoptedExternalMethods"]:
             with self.subTest(method=item["methodName"]):
-                self.assertIn(item["leaf"], leaf_paths)
+                self.assertEqual(1, len({"leaf", "agent"} & item.keys()))
+                concept = concepts[item["conceptId"]]
+                if "leaf" in item:
+                    path = item["leaf"]
+                    self.assertIn(path, leaf_paths)
+                else:
+                    path = item["agent"]
+                    self.assertEqual("always", concept["routing"]["mode"])
+                    self.assertEqual("agents", Path(path).parent.as_posix())
+                self.assertEqual(f"skills/design-studio/{path}", concept["authority"]["canonicalPath"])
                 source = sources[item["sourceId"]]
-                text = (SKILL_ROOT / item["leaf"]).read_text(encoding="utf-8")
+                text = (SKILL_ROOT / path).read_text(encoding="utf-8")
                 self.assertIn("## Source provenance", text)
                 self.assertIn(item["sourceId"], text)
                 self.assertIn(source["revision"], text)

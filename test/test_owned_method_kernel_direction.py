@@ -16,7 +16,7 @@ SOURCES_PATH = ROOT / "docs" / "method-sources.json"
 FEEDBACK_PATH = ROOT / "docs" / "research" / "horaxon-feedback-patterns.json"
 
 EXPECTED_SOURCES = {
-    "pbakaus/impeccable": ("63b04e2530f5c7b41ea83c133daab24f34912456", "Apache-2.0"),
+    "pbakaus/impeccable": ("1eda166070263196764cdbe838a2ad66c1522179", "Apache-2.0"),
     "emilkowalski/skills": ("d23d7f88a2e21c9e4b1418c7abe420f5c1052ba7", "MIT"),
 }
 

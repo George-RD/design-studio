@@ -3,7 +3,7 @@
   "operatingModel": "curated-local-kernel",
   "updatePolicy": "manual-evidence-gated",
   "externalRuntimeDependencyAllowed": false,
-  "reviewedAt": "2026-08-26",
+  "reviewedAt": "2026-12-03",
   "reviewCadence": {
     "minimum": "quarterly",
     "triggers": [
@@ -35,16 +35,17 @@
     {
       "id": "pbakaus/impeccable",
       "repository": "https://github.com/pbakaus/impeccable",
-      "revision": "63b04e2530f5c7b41ea83c133daab24f34912456",
-      "observedRelease": "cli-v3.6.1",
+      "revision": "1eda166070263196764cdbe838a2ad66c1522179",
+      "observedRelease": "skill-v4.13.1",
       "license": "Apache-2.0",
       "role": "research-input",
       "runtimeDependency": false,
       "relevantMethods": [
         "deterministic source and browser checks",
         "explicit finding identities and severities",
-        "design command and anti-pattern taxonomies",
-        "mechanical evidence separated from visual judgement"
+        "audience-derived direction and convergence calibration",
+        "build fidelity and browser surface craft",
+        "authored motion and still capture validity"
       ],
       "currentDisposition": "observe",
       "attribution": "Impeccable by Paul Bakaus and contributors; retain Apache-2.0 licence, change notices and applicable attribution when material is copied or adapted."
