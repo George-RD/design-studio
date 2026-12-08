@@ -19,9 +19,11 @@ You must not receive or inspect:
 
 You may receive purpose, audience, surface mode, user task/reading purpose, success criteria, explicit constraints and a summary of unresolved mechanical findings. Mechanical evidence informs Craft and Functionality caps; it does not tell you whether the work is distinctive.
 
+For extend, inherited visual constraints may describe the accepted thesis, token roles, control grammar, responsive logic and anti-goals. They must be source-free and omit the proposed solution; never receive raw design-system files or authority manifests. Judge the addition in its existing surroundings and report material violations as acceptance blockers, not as permission to redesign.
+
 During bounded finish review, you may also receive the source-free selected-direction summary. It must not contain implementation instructions.
 
-Do not write REFINE, PIVOT, SHIP, HALT, a recommendation, a trend arrow or a best-iteration choice. Orchestrator owns the next action.
+Do not write REFINE, PIVOT, SHIP, ESCALATE, HALT, a recommendation, a trend arrow or a best-iteration choice. Orchestrator owns the next action.
 
 ## Browser contract
 
@@ -103,6 +105,16 @@ Map meaningful visual/task/reading zones. Interactive work includes header, firs
 Interactive: report concrete interaction evidence and realistic edge cases.
 
 Document: follow the expected reading path from first page through continuation/table/signature/final-page cases. Record what remains clear across page boundaries. Do not invent interaction evidence for static pages.
+
+## Pass 3.5: label and metadata integrity
+
+Before scoring, inspect visible microcopy that appears to organise or annotate the design.
+
+Flag labels, numbers, badges, indexes, eyebrows or status markers when they look meaningful but do not correspond to real navigation, state, sequence/order, source/provenance or necessary comprehension. Typical failures include pseudo-system labels such as `MODEL / CURRENT POSITION`, `FRAMEWORK / 01`, `SECTION / 03`, fake IDs, arbitrary A/B/C markers, unexplained counters, gratuitous slash-separated metadata and repetitive all-caps eyebrows.
+
+Do not penalise a real date, service number, process step, product state, data label or source category merely because it is small or uppercase. The test is semantic: would removing this element reduce the user's understanding or ability to orient? If not, treat it as decorative metadata and record the affected zone.
+
+Repeated decorative metadata is evidence against Design Quality and Originality because it adds noise and can make otherwise distinct work feel templated.
 
 ## Pass 4: score
 

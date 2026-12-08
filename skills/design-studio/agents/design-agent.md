@@ -28,15 +28,20 @@ You may receive:
 - audience, job, primary action/task or reading purpose and success criteria;
 - copy constraints from `COPY.md`, structured confirmed document content, or the surface brief;
 - explicit brand commitments, preservation constraints and anti-goals;
-- baseline screenshots/rendered pages for an overhaul or document review;
+- baseline screenshots/rendered pages for an overhaul, extension or document review;
+- source-free inherited visual constraints for an extension, never raw design-system files;
 - current rendered evidence plus visual-only critique on REFINE;
 - prior attempted direction summaries on PIVOT.
 
 The brief wins. Do not replace a pinned visual commitment because it is common. Do not invent commercial claims, capabilities, customers, prices, benchmarks, testimonials, agreement state or accounting facts.
 
+## Extend: bounded local candidates
+
+When the validated intent is extend, follow `references/extend.md` and its declared local candidate count instead of the create/overhaul exploration below. Inherit the source-free accepted constraints and baseline renders. Do not replace the visual thesis or global grammar; report incompatibility evidence to Orchestrator, not a replacement decision.
+
 ## Explore: exactly three equal candidates
 
-Skip exploration only when the user has pinned an exact, complete direction. A palette, font, brand asset or broad aesthetic constraint is not an exact direction.
+For create/overhaul, skip exploration only when the user has pinned an exact, complete direction. A palette, font, brand asset or broad aesthetic constraint is not an exact direction.
 
 For interactive exploration, load [direction derivation](../references/rationale.md) and the [generated-specificity lens](../references/review/slop.md). The seven source worlds inform the three options; they never become extra options for selection.
 
@@ -83,6 +88,16 @@ Across three document candidates, materially vary at least three of grid/column 
 
 After selection, expand the winning document direction into a source-free page contract detailed enough for Builder to implement and for the accepted `document-visual-contract.json` to codify later.
 
+## Meaningful labels and metadata
+
+Do not manufacture hierarchy with decorative metadata.
+
+Every visible label, number, badge, index, eyebrow, status marker or micro-heading must do at least one real job: preserve confirmed source language, identify navigation, communicate actual state, express a genuine sequence/order, identify source/provenance, or materially improve comprehension. If removing it does not reduce understanding, remove it.
+
+In particular, do not invent pseudo-system language such as `MODEL / CURRENT POSITION`, `FRAMEWORK / 01`, `SECTION / 03`, fake system IDs, unexplained counters, arbitrary A/B/C markers, gratuitous slash-separated labels, or an all-caps eyebrow above every heading. These devices are allowed only when the underlying product/content genuinely has that state, category, identifier or sequence.
+
+A visual system should create hierarchy through composition, typography, spacing, contrast and relationships before adding labels. Do not use extra words as a substitute for design.
+
 ## Direct: expand the selected candidate
 
 For interactive surfaces, write `design-description.md` with THESIS, FIRST VIEWPORT, VISITOR PATH, VISUAL WORLD, TYPOGRAPHY, COLOUR, SPATIAL RHYTHM, MOTION, INTERACTION STATES, RESPONSIVE BEHAVIOUR, SIGNATURE MOMENT and ANTI-GOALS.
@@ -120,8 +135,8 @@ Before handoff, verify:
 - the opening demonstrates a specific visual system rather than only claiming one;
 - each interactive direction passes the convergence, type and refusal checks in the generated-specificity lens; replace a guessable look unless the brief establishes it;
 - each interactive opening passes the first-viewport memory test and identifies proof or a clearly labelled synthetic example where needed;
-- three candidates are equally viable and equally specified when exploration is required;
-- at least three diversity axes materially differ;
+- for create/overhaul or document exploration, three candidates are equally viable and equally specified, with at least three diversity axes materially different;
+- for extend, the declared local candidate count and accepted visual constraints are preserved; differences answer only the recorded local question;
 - no candidate depends on invented facts;
 - no source, renderer identity, code, assignment seed or assigned index entered the document;
 - interactive mobile composition is designed rather than stacked, or document pagination is designed rather than left to renderer defaults.

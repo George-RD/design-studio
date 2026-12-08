@@ -4,26 +4,51 @@
   "governingDecision": "docs/decisions/0002-owned-method-kernel.md",
   "authorityMap": "docs/method-authority-map.json",
   "repositoryMetadataOnly": true,
-  "selectionRule": "For each route, every signal dimension with a non-empty list is required: the current run must contain at least one matching value from each populated dimension. Empty dimensions are unconstrained. Load the union of leaves from all matching routes; when a route declares procedure, execute that progressively disclosed lane procedure after its leaves. Never load the full specialist catalog by default.",
+  "designIntentContract": "design-intent-contract.json",
+  "classificationRule": "Produce and validate one Design Intent before loading any lane procedure or specialist leaf, then map it to the existing task, surface, interaction and evidence dimensions. Load the canonical selectedProcedures even when no specialist route matches.",
+  "selectionRule": "For each route, every signal dimension with a non-empty list is required: the current run must contain at least one matching value from each populated dimension. Empty dimensions are unconstrained. A matched route's procedure must agree with the validated Design Intent; conflicting signals require correction before loading, never another lane. Load the selected lane procedure and the union of leaves from all matching routes, deduplicating paths. Execute the procedure after its required context is loaded. Never load the full specialist catalog by default.",
   "coreAuthorities": [
     "invocation.md",
-    "workflow.yaml",
+    "design-intent-contract.json",
+    "references/design-intent.md",
     "runtime-contract.md",
     "references/context.md",
     "references/runtime-integrity.md"
   ],
   "routes": [
     {
+      "id": "system-lifecycle",
+      "signals": {"task": ["system-lifecycle"], "surface": [], "interaction": [], "evidence": []},
+      "leaves": ["references/design-authority/lifecycle.md"],
+      "handoff": "At accepted-surface completion, verify the explicit system effect and publish only through separately accepted, recoverable codification."
+    },
+    {
+      "id": "design-authority",
+      "signals": {"task": ["studio-codify", "design-authority-check"], "surface": [], "interaction": [], "evidence": []},
+      "leaves": ["references/design-authority/profile.md"],
+      "handoff": "Validate the portable profile and deterministic consumers without approving or promoting design authority; codification still requires final-tree acceptance."
+    },
+    {
+      "id": "extend",
+      "signals": {"task": ["studio-extend"], "surface": ["persuade", "operate", "read", "experience"], "interaction": [], "evidence": []},
+      "leaves": ["references/extend.md"],
+      "agents": ["agents/design-agent.md"],
+      "procedure": "workflow.yaml",
+      "handoff": "Inherit current accepted visual authority, explore only the local addition, then use shared build/evaluation and authority-preserving extension completion."
+    },
+    {
       "id": "studio-direction",
       "signals": {"task": ["studio-direction", "studio-pivot"], "surface": ["persuade", "operate", "read", "experience"], "interaction": [], "evidence": []},
       "leaves": ["references/rationale.md", "references/review/slop.md"],
       "agents": ["agents/design-agent.md"],
+      "procedure": "workflow.yaml",
       "handoff": "Visual Director produces source-free, materially divergent directions; Orchestrator selects without exposing source or assignment."
     },
     {
       "id": "studio-build",
       "signals": {"task": ["studio-build", "studio-refine"], "surface": [], "interaction": [], "evidence": ["selected-direction"]},
       "leaves": ["references/generation.md"],
+      "procedure": "workflow.yaml",
       "handoff": "Builder implements the selected visual contract and records fidelity evidence without changing direction."
     },
     {
@@ -44,12 +69,15 @@
       "id": "overhaul",
       "signals": {"task": ["studio-overhaul"], "surface": ["persuade", "operate", "read", "experience"], "interaction": [], "evidence": []},
       "leaves": ["references/overhaul.md", "references/rationale.md"],
+      "procedure": "workflow.yaml",
       "handoff": "Planner separates preserved truth/behaviour from replaceable styling before source-blind direction work."
     },
     {
       "id": "review-core",
       "signals": {"task": ["review", "polish"], "surface": ["persuade", "operate", "read", "experience"], "interaction": [], "evidence": []},
       "leaves": ["references/review/polish.md", "references/review/slop.md", "references/review/hierarchy.md", "references/review/a11y.md"],
+      "agents": ["agents/evaluator.md"],
+      "procedure": "references/review/polish.md",
       "handoff": "Read-only lenses return evidence; Review aggregates a bounded fix plan and confirms once after implementation."
     },
     {
@@ -84,6 +112,9 @@
     }
   ],
   "leaves": [
+    {"path": "references/design-authority/lifecycle.md", "authorityRole": "canonical", "conceptIds": ["accepted-design-system-lifecycle"]},
+    {"path": "references/design-authority/profile.md", "authorityRole": "supporting", "conceptIds": ["design-system-codification"]},
+    {"path": "references/extend.md", "authorityRole": "canonical", "conceptIds": ["accepted-world-extension"]},
     {"path": "references/rationale.md", "authorityRole": "canonical", "conceptIds": ["source-blind-direction-and-evaluation"]},
     {"path": "references/generation.md", "authorityRole": "canonical", "conceptIds": ["implementation-fidelity"]},
     {"path": "references/quality-gates.md", "authorityRole": "canonical", "conceptIds": ["mechanical-source-and-browser-evidence"]},
@@ -97,6 +128,7 @@
     {"path": "references/review/interaction.md", "authorityRole": "canonical", "conceptIds": ["interaction-state-and-affordance", "motion-craft-and-perceptibility"]}
   ],
   "adoptedExternalMethods": [
+    {"conceptId": "design-system-codification", "sourceId": "google-labs-code/design.md", "methodName": "portable token and application-guidance profile", "leaf": "references/design-authority/profile.md"},
     {"conceptId": "source-blind-direction-and-evaluation", "sourceId": "emilkowalski/skills", "methodName": "genuinely divergent prototypes compared in realistic context", "leaf": "references/rationale.md"},
     {"conceptId": "source-blind-direction-and-evaluation", "sourceId": "pbakaus/impeccable", "methodName": "audience-derived visual directions and first-viewport proof", "leaf": "references/rationale.md"},
     {"conceptId": "implementation-fidelity", "sourceId": "pbakaus/impeccable", "methodName": "component, asset and browser surface fidelity", "leaf": "references/generation.md"},

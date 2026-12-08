@@ -38,6 +38,15 @@
   ],
   "concepts": [
     {
+      "conceptId": "accepted-design-system-lifecycle",
+      "domain": "orchestration-runtime",
+      "authority": {"owner": "design-studio", "kind": "canonical-local", "canonicalPath": "skills/design-studio/references/design-authority/lifecycle.md"},
+      "supportingReferences": ["skills/design-studio/references/design-authority/lifecycle.schema.json", "skills/design-studio/workflow.yaml"],
+      "routing": {"mode": "routed", "triggers": ["Completing accepted local work or applying an explicitly accepted reusable system transition"]},
+      "upstreamRuntimeRequired": false,
+      "externalOverlaps": []
+    },
+    {
       "conceptId": "source-blind-direction-and-evaluation",
       "domain": "design-engineering",
       "authority": {"owner": "design-studio", "kind": "canonical-local", "canonicalPath": "skills/design-studio/references/rationale.md"},
@@ -302,9 +311,22 @@
     {
       "conceptId": "design-system-codification",
       "domain": "design-engineering",
-      "authority": {"owner": "design-studio", "kind": "canonical-local", "canonicalPath": "skills/design-studio/assets/design-system-skill/SKILL.md.template"},
-      "supportingReferences": [],
-      "routing": {"mode": "routed", "triggers": ["Codifying an accepted visual direction into reusable guidance", "A project requests durable tokens, components or design-system skill output"]},
+      "authority": {
+        "owner": "design-studio",
+        "kind": "canonical-local",
+        "canonicalPath": "skills/design-studio/assets/design-system-skill/SKILL.md.template"
+      },
+      "supportingReferences": [
+        "skills/design-studio/references/design-authority/profile.md",
+        "skills/design-studio/references/design-authority/design-authority.schema.json"
+      ],
+      "routing": {
+        "mode": "routed",
+        "triggers": [
+          "Codifying an accepted visual direction into reusable guidance",
+          "A project requests durable tokens, components or design-system skill output"
+        ]
+      },
       "upstreamRuntimeRequired": false,
       "externalOverlaps": [
         {
@@ -314,10 +336,27 @@
           "disposition": "observe",
           "implementationStatus": "not-adopted",
           "modificationProvenance": "Comparison source only; the local codification template remains canonical.",
-          "evidenceBasis": ["local design-system template exists", "issue #47 disposition"]
+          "evidenceBasis": [
+            "local design-system template exists",
+            "issue #47 disposition"
+          ]
+        },
+        {
+          "sourceId": "google-labs-code/design.md",
+          "methodName": "portable token and application-guidance profile",
+          "upstreamPathAtRevision": "docs/spec.md",
+          "disposition": "adapt-local",
+          "implementationStatus": "adopted",
+          "modificationProvenance": "Issue #92 adopts the layered token/prose and brace-reference concepts as JSON front matter inside DESIGN.md. The locally owned profile adds role/provenance/link validation and deterministic consumer parity; it does not implement the general upstream schema, YAML parser, linter or exports. No upstream code or prose copied. Lifecycle migration remains #93.",
+          "evidenceBasis": [
+            "test/test_design_authority_profile.py",
+            "test/test_design_authority_contract.py",
+            "skills/design-studio/references/design-authority/profile.md"
+          ]
         }
       ]
     },
+
     {
       "conceptId": "offer-copy-authority",
       "domain": "copy-offer",
@@ -341,7 +380,7 @@
       "domain": "orchestration-runtime",
       "authority": {"owner": "design-studio", "kind": "canonical-local", "canonicalPath": "skills/design-studio/agents/evaluator.md"},
       "supportingReferences": [],
-      "routing": {"mode": "always", "triggers": ["Every rendered direction or implementation decision", "Final acceptance and evidence review"]},
+      "routing": {"mode": "always", "triggers": ["During evaluation of a rendered direction or implementation", "During final acceptance and evidence review"]},
       "upstreamRuntimeRequired": false,
       "externalOverlaps": [
         {
@@ -354,6 +393,25 @@
           "evidenceBasis": ["Dina candidate redesign method intake, 2026-12-03", "test/test_method_kernel_routing.py"]
         }
       ]
+    },
+    {
+      "conceptId": "accepted-world-extension",
+      "domain": "orchestration-runtime",
+      "authority": {
+        "owner": "design-studio",
+        "kind": "canonical-local",
+        "canonicalPath": "skills/design-studio/references/extend.md"
+      },
+      "supportingReferences": [],
+      "routing": {
+        "mode": "routed",
+        "triggers": [
+          "Add a surface or reusable pattern within accepted project visual authority",
+          "Complete an accepted extension without implicitly replacing the system"
+        ]
+      },
+      "upstreamRuntimeRequired": false,
+      "externalOverlaps": []
     }
   ]
 }
