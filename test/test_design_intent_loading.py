@@ -128,7 +128,7 @@ class DesignIntentLoadingTests(unittest.TestCase):
             (
                 "create-direction", "greenfield-marketing-site", STUDIO,
                 {"task": {"studio-direction"}},
-                {STUDIO, "references/rationale.md"},
+                {STUDIO, "references/rationale.md", "references/review/slop.md"},
             ),
             (
                 "selected-build", "greenfield-marketing-site", STUDIO,

@@ -33,6 +33,8 @@ Required operations include navigation, viewport/device metrics, JavaScript, scr
 
 After every resize, read `window.innerWidth`. A requested viewport counts only when measured width matches. Never save one viewport's screenshot under another viewport's name.
 
+For stills, let entrance motion settle or disable it before capture. Start full-page captures at the document top. Open every capture and confirm the named surface, viewport, region and state are present and readable. Recapture blank, stale, clipped or mislabelled evidence. An invalid capture supports no verdict. If required evidence stays invalid after recapture, mark the pass unevaluated with the exact limitation. Test motion separately in its normal and reduced settings when it matters to the task.
+
 If no browser is available, or either required viewport remains unreachable, write an unevaluated observation with null scores and the exact limitation, then stop. A code-only review is not a substitute.
 
 ## Document contract
@@ -126,6 +128,8 @@ Cohesion, hierarchy, composition, pacing and appropriateness to purpose/surface.
 
 Evidence of product-specific decisions and a recognisable visual thesis. Common patterns are allowed when useful but earn no originality by themselves.
 
+For interactive surfaces, load the [generated-specificity lens](../references/review/slop.md). Apply its convergence calibration to the render. If it lands in a named cluster without explicit brief authority, cap Originality at 4. Cite the visible combination and why the look was guessable from the category or its anti-goals. A pinned look removes the cap; product-specific choices still have to earn the score.
+
 - 1–3: swappable template/generated default.
 - 4–5: custom choices exist but the visual world remains familiar/generic.
 - 6–7: a specific point of view supports the product/document.
@@ -146,7 +150,7 @@ Round to one decimal. Craft/Functionality use the minimum of whole-surface score
 
 ## Standard interactive output
 
-For browser Studio, keep the existing `observation.json` contract with verified desktop/mobile `actualViewports`, `interactionEvidence`, gate results, zones, scores, weighted average and key issues. When evaluation cannot complete, use `status: "unevaluated"`, null scores and exact viewport limitation.
+For browser Studio, keep the existing `observation.json` contract with verified desktop/mobile `actualViewports`, `interactionEvidence`, gate results, zones, scores, weighted average and key issues. When evaluation cannot complete, use `status: "unevaluated"`, null scores and the exact evidence limitation.
 
 Write critique in this order: evidence captured; adversarial gates/caps; zone/page findings; whole-surface scores; what materially works; what materially fails by user/reader impact; concise visual observations suitable for the next Visual Director context.
 
@@ -159,3 +163,7 @@ When Orchestrator requests the one bounded correction comparison, inspect preser
 If required interactive viewports or complete document page evidence are verified, classify each original material finding `resolved`, `partial` or `unresolved`, rescore all criteria and state material regression based on comprehension, usability/reading utility, responsive/pagination integrity, accessibility/legibility, coherence and selected-direction fidelity.
 
 If required rendered evidence is incomplete, return `status: "unevaluated"`; mark original findings `unevaluated`; and set post-correction scores, weighted average and material regression to null. This comparison still does not choose the final tree/artifact or emit a workflow decision.
+
+## Source provenance
+
+From `pbakaus/impeccable` at revision `1eda166070263196764cdbe838a2ad66c1522179`, Apache-2.0: `new-work.md` for still capture validity. Keep Design Studio's browser adapter, blind inputs, observation schema and decision ownership.

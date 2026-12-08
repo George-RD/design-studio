@@ -451,7 +451,7 @@ workflow:
 
     - id: evaluate
       agent: Evaluator
-      inputs: [live URL, product purpose, audience, surface success criteria, extensionVisualConstraints when extend, current mechanical summary]
+      inputs: [live URL, product purpose, audience, surface mode, surface success criteria, explicit brief constraints, extensionVisualConstraints when extend, current mechanical summary]
       explicitlyExcluded: [source, raw design-system files, extensionAuthorityManifest, designDescription, designFlags, selectedDirection, assignment, prior observations, prior scores, implementation effort]
       procedure: agents/evaluator.md
       actions:
@@ -526,7 +526,9 @@ workflow:
       freshContext: true
       inputs: [original prompt, confirmed purpose and constraints, surface brief, finish selected direction, extensionVisualConstraints when extend, live selected build, fresh screenshots, current mechanical summary]
       explicitlyExcluded: [source, raw design-system files, extensionAuthorityManifest, full designDescription, prior scores, prior critiques, implementation history]
+      procedure: agents/evaluator.md
       actions:
+        - Apply the browser capture contract before returning pass or hold on material defects; return unevaluated if required evidence stays invalid.
         - Return pass or hold with only material defects in comprehension, usability, responsive integrity, accessibility, coherence or direction fidelity.
         - For extend, freshly verify inherited token roles and grammar on the selected finish tree; write finishSelectedConstraintEvidence using the extensionConstraintEvidence schema. Orchestrator binds its treePath and deterministic treeManifest to that exact selected tree; never copy the iteration receipt as finish proof or expose source/manifest metadata to Evaluator.
       outputs: [finish/verdict.json, finish/critique.md, finishSelectedConstraintEvidence]
@@ -535,6 +537,7 @@ workflow:
     - id: finish_correct_or_finalise
       agent: Orchestrator
       branches:
+        - { when: verdict is unevaluated, next: halt }
         - { when: verdict is pass or material findings empty, next: finalise }
         - { when: verdict is hold and correction rounds remain, next: finish_fix }
         - { when: default, next: finalise_with_open_items }
@@ -545,7 +548,7 @@ workflow:
         - Copy selected-site to corrected-site before editing and rewrite corrected-serve.json to the corrected tree.
         - Apply one grouped correction batch without changing direction.
         - Validate the corrected server, rerun a full current mechanical snapshot and recapture both viewports.
-        - Ask a fresh Evaluator to classify each original finding, rescore all criteria and state material regression; null all comparison fields when either viewport is missing.
+        - Ask a fresh Evaluator to classify each original finding, rescore all criteria and state material regression; null all comparison fields when required rendered evidence is incomplete or invalid.
         - For extend, carry the same source-free inherited constraints into correction review and freshly test inherited token roles and grammar. Write finishCorrectedConstraintEvidence using the extensionConstraintEvidence schema; Orchestrator binds its treePath and deterministic treeManifest to the exact corrected tree. Never reuse selected or iteration receipts, expose source/manifest metadata to Evaluator, change global authority or reopen direction.
       outputs: [finishCorrectedSite, finishCorrectedServeConfig, finish/corrected-mechanical-findings.json, finish/correction-verdict.json, finishCorrectedConstraintEvidence]
       next: finish_correction_decide

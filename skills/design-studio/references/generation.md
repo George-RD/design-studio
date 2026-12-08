@@ -31,3 +31,13 @@ Before handoff: run the project build/tests from the recorded app root; validate
 ## Procedure
 
 Preserve semantic landmarks, keyboard reachability, visible focus, responsive recomposition, required loading/empty/error/disabled/success states, honest demo labels, recoverable errors and performance safeguards. Keep design tokens in one canonical source. For extend, preserve accepted global token roles and grammar; scope any new local rules to the addition. Never rewrite incumbent design-system authority files or generalise a one-off implementation into a reusable rule without the explicit lifecycle handoff. Verify remote assets and provide fallbacks. Earlier iteration trees remain immutable evidence.
+
+Carry the selected world through every atom: navigation, buttons, inputs and links. A stock-looking component in a committed form is a lapse. Preserve familiar control behaviour, especially in Operate. Use or author assets that carry the subject. Generic gradients, glass and icon tiles cannot stand in for missing imagery or illustration.
+
+Where applicable, bring text selection, the caret, scrollbars, focus rings, underline offset and tabular numerals into the same system. Inspect them in use. Preserve legibility, keyboard visibility and user-agent accessibility overrides.
+
+When the contract calls for authored motion, use the [interaction and motion leaf](review/interaction.md) for the focal moment, timing and reduced-motion checks.
+
+## Source provenance
+
+From `pbakaus/impeccable` at revision `1eda166070263196764cdbe838a2ad66c1522179`, Apache-2.0: `new-work.md` for component and asset fidelity and `craft-floor.md` for browser surfaces. This applies to Design Studio's own build path and evidence.

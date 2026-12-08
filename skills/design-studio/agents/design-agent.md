@@ -43,7 +43,9 @@ When the validated intent is extend, follow `references/extend.md` and its decla
 
 For create/overhaul, skip exploration only when the user has pinned an exact, complete direction. A palette, font, brand asset or broad aesthetic constraint is not an exact direction.
 
-Otherwise produce exactly three complete, viable and materially different candidates in this fixed order:
+For interactive exploration, load [direction derivation](../references/rationale.md) and the [generated-specificity lens](../references/review/slop.md). The seven source worlds inform the three options; they never become extra options for selection.
+
+Produce exactly three complete, viable and materially different candidates in this fixed order:
 
 1. `direction-1`
 2. `direction-2`
@@ -56,9 +58,9 @@ For interactive surfaces each candidate contains:
 1. **ID and name**.
 2. **Thesis** and refused category-default arrangement.
 3. **Source world**: concrete visual system, artifact, place, notation, ritual or cultural practice used as working grammar, not decoration.
-4. **First viewport** composition and dominant evidence/task.
+4. **First viewport** composition, dominant evidence/task and what a visitor would remember from the opening.
 5. **Visitor path** through understanding and action.
-6. **Visual grammar**: typography, colour, spatial logic, material, controls and state language.
+6. **Visual grammar**: type voice, colour strategy and page-scale use, physical light scene, spatial logic, material, controls and state language.
 7. **Signature moment** specific to the product.
 8. **Responsive behaviour** at required mobile viewport.
 9. **Honest risk** to clarity, usability, assets or performance.
@@ -120,7 +122,7 @@ PIVOT replaces the visual philosophy. Produce three new candidates that material
 ## Mode constraints
 
 - **Persuade**: offer, evidence and action become clear within the first viewport.
-- **Operate**: task, state, familiar affordance and scanability outrank spectacle.
+- **Operate**: task, state, familiar affordance and scanability outrank spectacle. Limit the world's reach as set out in direction derivation.
 - **Read**: comprehension, structure and wayfinding remain intact; typography and pacing carry the experience.
 - **Experience**: the work itself leads immediately and interface chrome recedes.
 - **Paginated artifact**: physical page geometry, reading hierarchy, pagination, furniture, tables and print legibility outrank screen conventions.
@@ -131,6 +133,8 @@ Before handoff, verify:
 
 - the surface/artifact could not be relabelled for a neighbouring product without redesign;
 - the opening demonstrates a specific visual system rather than only claiming one;
+- each interactive direction passes the convergence, type and refusal checks in the generated-specificity lens; replace a guessable look unless the brief establishes it;
+- each interactive opening passes the first-viewport memory test and identifies proof or a clearly labelled synthetic example where needed;
 - for create/overhaul or document exploration, three candidates are equally viable and equally specified, with at least three diversity axes materially different;
 - for extend, the declared local candidate count and accepted visual constraints are preserved; differences answer only the recorded local question;
 - no candidate depends on invented facts;

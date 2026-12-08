@@ -21,7 +21,7 @@ The following budget is checked by `test/test_design_intent_loading.py`:
     "method-router.json"
   ],
   "maxBranchAuthorities": {
-    "create-direction": 2,
+    "create-direction": 3,
     "selected-build": 3,
     "accepted-world-extension": 2,
     "overhaul-preflight": 4,
